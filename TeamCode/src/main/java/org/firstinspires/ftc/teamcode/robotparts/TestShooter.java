@@ -9,7 +9,6 @@ public class TestShooter {
     public DcMotorEx test_shooter;
 
     private static final double TARGET_VELOCITY = 500;
-    private double CALCULATE_VELOCITY;
 
     public TestShooter(HardwareMap hardwareMap) {
         test_shooter = hardwareMap.get(DcMotorEx.class, "Shooter");
@@ -20,14 +19,15 @@ public class TestShooter {
     }
 
 
-    public void startShooter() {test_shooter.setVelocity( TARGET_VELOCITY);    }
+    public void startShooter() {
+        test_shooter.setVelocity(TARGET_VELOCITY);
+    }
 
-    public void stopMotor (){
+    public void stopMotor() {
         test_shooter.setVelocity(0.0);
     }
 
-    public void auto_shoot(){
-        ;
+    public void startAutoShooter(double CALCULATE_VELOCITY) {
+        test_shooter.setVelocity(CALCULATE_VELOCITY);
     }
-
 }

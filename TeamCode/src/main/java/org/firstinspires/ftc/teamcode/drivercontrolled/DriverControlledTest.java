@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.robotparts.Timer;
 import org.firstinspires.ftc.teamcode.robots.DrivetrainTest;
 
-
 @TeleOp
 public class DriverControlledTest extends OpMode {
 
@@ -24,7 +23,11 @@ public class DriverControlledTest extends OpMode {
     private boolean Shoot = false;
     private static final double RED_GOAL_X = 0;
     private static final double RED_GOAL_Y = 40;
-    private static final double TOLERANCE = Math.abs(2);
+    private static final double TOLERANCE = Math.abs(30);
+    private static final double MIN_DISTANCE = 30;
+    private static final double MAX_DISTANCE = 120;
+    private static final double MIN_VELOCITY = 1100;
+    private static final double MAX_VELOCITY = 1700;
 
     @Override
     /** Initialisation */
@@ -43,7 +46,7 @@ public class DriverControlledTest extends OpMode {
         NewIntake();
         FlowerArm();
         TestShooter();
-        auto_turn();
+        auto_shoot();
     }
 
     private void controlDrivetrain() {
@@ -185,17 +188,38 @@ public class DriverControlledTest extends OpMode {
             robot.testShooter.stopMotor();
         }
     }
-    public void auto_turn(){
-        if (gamepad1.aWasPressed()){
+    public void auto_shoot(){
+        if (gamepad2.aWasPressed()) {
             double x;
             double y;
-            double hoek;
+            double angle_correction;
+            double distance;
 
             x = robot.odometry.getX() - RED_GOAL_X;
             y = robot.odometry.getY() - RED_GOAL_Y;
-            hoek = Math.atan(y/x) + TOLERANCE;
-            robot.drivetrain.turnRobotAO(hoek);
-
+            angle_correction = Math.atan(y / x) + TOLERANCE;
+            robot.drivetrain.turnRobotAO(angle_correction);
+            distance = Math.hypot(x, y);
+            if (distance > 19 && distance < 26) {
+                //robot.testShooter.startAutoShooter(1200);
+                telemetry.addData("calculated hyp", distance);
+            }
+            if (distance > 26 && distance < 31) {
+                //robot.testShooter.startAutoShooter(1200);
+                telemetry.addData("calculated hyp", distance);
+            }
+            if (distance > 31 && distance < 36) {
+                //robot.testShooter.startAutoShooter(1200);
+                telemetry.addData("calculated hyp", distance);
+            }
+            if (distance > 36 && distance < 41) {
+                //robot.testShooter.startAutoShooter(1500);
+                telemetry.addData("calculated hyp", distance);
+            }
+            if (distance > 41) {
+                //robot.testShooter.startAutoShooter(1800);
+                telemetry.addData("calculated hyp", distance);
+            }
         }
     }
 }
