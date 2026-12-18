@@ -39,10 +39,10 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
     public void controlLoop() {
         controlDrivetrain();
         robot.odometry.update();
-        telemetry.addData("X", robot.odometry.getX());
-        telemetry.addData("Y", robot.odometry.getY());
+       // telemetry.addData("X", robot.odometry.getX());
+        //telemetry.addData("Y", robot.odometry.getY());
         controlShooter();
-        BallDelivery();
+       // BallDelivery();
         Intake();
         SpeedChange();
     }
@@ -61,8 +61,8 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
         double leftJoyX = gamepad1.left_stick_x;
 
         // Show distance (x,y) of the robot on the driver hub for debugging.
-        telemetry.addData("X", robot.odometry.getX());
-        telemetry.addData("Y", robot.odometry.getY());
+        //telemetry.addData("X", robot.odometry.getX());
+        //telemetry.addData("Y", robot.odometry.getY());
         telemetry.addData("IMU", robot.imu.getAngle());
 
         // The speed of strafing (between 0 and 1).
@@ -146,7 +146,7 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
     }
 
     //controls shooter
-    private void BallDelivery() {
+   /* private void BallDelivery() {
         if (gamepad2.left_stick_y > 0.5) {
             telemetry.addLine("Give Ball");
             robot.shooter.DeliverBall();
@@ -157,7 +157,7 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
             telemetry.addLine("New Ball");
             robot.shooter.NewBall();
         }
-    }
+    }*/
 
     private void controlShooter() {
 
@@ -194,10 +194,10 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
     private void Intake() {
         if (gamepad2.left_bumper) {
             telemetry.addLine("Taking ball in");
-            robot.intake.IntakeStart();
+            robot.newIntake.IntakeStart(1);
         } else {
             telemetry.addLine("No taking in");
-            robot.intake.IntakeStop();
+            robot.newIntake.IntakeStop();
         }
     }
 

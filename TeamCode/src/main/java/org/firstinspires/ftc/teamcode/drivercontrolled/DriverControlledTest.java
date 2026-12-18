@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.drivercontrolled;
 
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -21,6 +22,9 @@ public class DriverControlledTest extends OpMode {
     private double desiredHeading = 0;
     private Timer antiJerkTimer;
     private boolean Shoot = false;
+    private static final double RED_GOAL_X = 0;
+    private static final double RED_GOAL_Y = 40;
+    private static final double TOLERANCE = Math.abs(2);
 
     @Override
     /** Initialisation */
@@ -37,10 +41,10 @@ public class DriverControlledTest extends OpMode {
         robot.odometry.update();
         telemetry.addData("X", robot.odometry.getX());
         telemetry.addData("Y", robot.odometry.getY());
-        controlShooter();
-        BallDelivery();
-        Intake();
+        NewIntake();
         FlowerArm();
+        TestShooter();
+        auto_turn();
     }
 
     private void controlDrivetrain() {
@@ -142,46 +146,13 @@ public class DriverControlledTest extends OpMode {
         telemetry.addData("GyroCorrectionFactor", correctionFactor);
     }
 
-
-
-    private void BallDelivery() {
-        if (gamepad2.left_stick_y > 0.5) {
-            telemetry.addLine("Give Ball");
-            robot.shooter.DeliverBall();
-        } else if (gamepad2.left_stick_y < -0.5) {
-            telemetry.addLine("Reverse Ball");
-            robot.shooter.ReverseBall();
-        } else {
-            telemetry.addLine("New Ball");
-            robot.shooter.NewBall();
-        }
-    }
-
-    private void controlShooter() {
-
-        if (gamepad2.rightBumperWasPressed()) {
-            Shoot = !Shoot; //On / Off toggle
-            telemetry.addData("Shoot", Shoot);
-        }
-
-        if (Shoot) {
-            telemetry.addLine("Shooting");
-            //robot.shooterV.shootV(0);
-        }
-
-        else {
-            telemetry.addLine("Don't shoot");
-            robot.shooter.stopMotor();
-        }
-    }
-
-    private void Intake() {
+    private void NewIntake() {
         if (gamepad2.left_bumper) {
             telemetry.addLine("Taking ball in");
-            robot.intake.IntakeStart();
+            robot.newIntake.IntakeStart(-1); //dit moet ik nog aanpassen
         } else {
             telemetry.addLine("No taking in");
-            robot.intake.IntakeStop();
+            robot.newIntake.IntakeStop();
         }
     }
 
@@ -203,6 +174,28 @@ public class DriverControlledTest extends OpMode {
             robot.flowerArm.openBallGrabber();
         }
     }
+    public void TestShooter() {
+        if (gamepad2.rightStickButtonWasPressed()) {
+            Shoot = !Shoot;
+        }
+        if (Shoot) {
+            telemetry.addLine("Shooter on");
+            robot.testShooter.startShooter();
+        } else{
+            telemetry.addLine("Shooter off");
+            robot.testShooter.stopMotor();
+        }
+    }
+    public void auto_turn(){
+        if (gamepad1.aWasPressed()){
+            double x;
+            double y;
+            double hoek;
 
+            x = robot.odometry.getX() - RED_GOAL_X;
+            y = robot.odometry.getY() - RED_GOAL_Y;
+            hoek = Math.atan(y/x) + TOLERANCE;
 
+        }
+    }
 }

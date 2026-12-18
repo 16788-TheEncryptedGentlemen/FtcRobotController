@@ -25,23 +25,23 @@ public class ShootingBallsBlue extends LinearOpMode {
         robot.shooterV.shootForAutonomous();
         robot.drivetrain.driveStraight(40,POWER);
         sleep(1000);
-        robot.shooter.DeliverBall();
-        robot.intake.IntakeStart();
+        //robot.shooter.DeliverBall();
+        robot.newIntake.IntakeStart(1);
         sleep(3000);
         robot.shooter.stopMotor();
-        robot.intake.IntakeStop();
+        robot.newIntake.IntakeStop();
         sleep(500);
-        robot.shooter.NewBall();
+        //robot.shooter.NewBall();
         robot.drivetrain.strafeStraight(118,POWER,0);
         sleep(100);
         robot.drivetrain.turnRobotAO(-176);
         sleep(100);
-        robot.intake.IntakeStart();
-        robot.shooter.DeliverBall();
+        robot.newIntake.IntakeStart(1);
+        //robot.shooter.DeliverBall();
         robot.drivetrain.driveStraight(85,0.3);
         sleep(400);
         robot.drivetrain.stop();
-        robot.shooter.NewBall();
-        robot.intake.IntakeStop();
+        //robot.shooter.NewBall();
+        robot.newIntake.IntakeStop();
     }
 }

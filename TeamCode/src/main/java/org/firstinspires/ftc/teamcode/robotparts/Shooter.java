@@ -9,7 +9,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Shooter {
 
     public DcMotor motor;
-    public DcMotor CoreHexMotor;
     public static final double Power = 0.20;
 
     public Shooter(HardwareMap hardwareMap) {
@@ -24,17 +23,6 @@ public class Shooter {
 
     public void shootFaster(){motor.setPower(1);}
 
-    public void stopMotor(){motor.setPower(0.0);}
-    public void DeliverBall(){
-        CoreHexMotor.setPower(-1.0);
-    }
-
-    public void ReverseBall(){
-        CoreHexMotor.setPower(1.0);
-    }
-
-    public void NewBall(){
-        CoreHexMotor.setPower(0);
-    }
+    public void stopMotor(){motor.setPower(0);}
 
 }

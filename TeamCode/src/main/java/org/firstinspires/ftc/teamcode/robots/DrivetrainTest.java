@@ -16,8 +16,9 @@ public class DrivetrainTest {
     public MecanumDrivetrain drivetrain;
     public Shooter shooter;
     public ShooterV shooterV;
-    public Intake intake;
     public FlowerArm flowerArm;
+    public TestShooter testShooter;
+    public NewIntake   newIntake;
 
     /**
      * The constructor for a LinearOpMode program.
@@ -48,10 +49,12 @@ public class DrivetrainTest {
         imu = new Imu(hardwaremap);
         display.showLoading("odometry");
         odometry = new PinPointOdometry(hardwaremap); // INFO: changed odometry type. change type to select old Odometry
-        display.showLoading("intake");
-        intake = new Intake(hardwaremap);
+        display.showLoading("testshooter");
+        testShooter = new TestShooter(hardwaremap);
         display.showLoading("flowerArm");
         flowerArm = new FlowerArm(hardwaremap);
         display.showLoading("Done initializing! Press start to play");
+        display.showLoading(("intake type shi"));
+        newIntake = new NewIntake(hardwaremap);
     }
 }

@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.drivercontrolled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.robotparts.Odometry;
 import org.firstinspires.ftc.teamcode.robotparts.Timer;
 import org.firstinspires.ftc.teamcode.robots.DrivetrainTest;
 
@@ -38,8 +37,7 @@ public class DriverControlled extends OpMode {
         robot.odometry.update();
         telemetry.addData("X", robot.odometry.getX());
         telemetry.addData("Y", robot.odometry.getY());
-        controlShooter();
-        BallDelivery();
+        //controlShooter();
         Intake();
     }
 
@@ -147,21 +145,8 @@ public class DriverControlled extends OpMode {
 
 
     //controles shooter
-    private void BallDelivery(){
-        if (gamepad2.left_stick_y < -0.5){
-            telemetry.addLine("Give Ball");
-            robot.shooter.DeliverBall();
-        }
-        else if(gamepad2.left_stick_y > 0.5){
-            telemetry.addLine("Reverse Ball");
-            robot.shooter.ReverseBall();
-        }
-        else{
-            telemetry.addLine("New Ball");
-            robot.shooter.NewBall();
-        }
-    }
-    private void controlShooter(){
+
+   /* private void controlShooter(){
 
         if (gamepad2.right_bumper) {
             telemetry.addLine("Shooting");
@@ -174,16 +159,16 @@ public class DriverControlled extends OpMode {
             telemetry.addLine("Don't shoot");
             robot.shooter.stopMotor();
         }
-    }
+    }*/
 
     private void Intake(){
         if (gamepad2.left_bumper) {
             telemetry.addLine("Taking ball in");
-            robot.intake.IntakeStart();
+            robot.newIntake.IntakeStart(1);
         }
         else{
             telemetry.addLine("No taking in");
-            robot.intake.IntakeStop();
+            robot.newIntake.IntakeStop();
         }
     }
 

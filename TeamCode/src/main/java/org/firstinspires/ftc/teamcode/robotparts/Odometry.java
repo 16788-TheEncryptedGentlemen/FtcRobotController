@@ -44,6 +44,7 @@ public class Odometry extends BaseOdometry {
     public double getX() {
         // Minus cmPerCount because the values are revered. Drive to left= - and drive to right = +.
         return -cmPerCount * xWheel.getCurrentPosition() * horizontalCorrection;
+
     }
 
     /** Returns the y position of the odometry. */
