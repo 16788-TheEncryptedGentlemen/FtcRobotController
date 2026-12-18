@@ -38,6 +38,8 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
      */
     public void controlLoop() {
         controlDrivetrain();
+        telemetry.addData("X", robot.odometry.getX());
+        telemetry.addData("Y", robot.odometry.getY());
         robot.odometry.update();
        // telemetry.addData("X", robot.odometry.getX());
         //telemetry.addData("Y", robot.odometry.getY());
@@ -61,8 +63,8 @@ public class DriverControlledLinearOpmode extends LinearOpMode {
         double leftJoyX = gamepad1.left_stick_x;
 
         // Show distance (x,y) of the robot on the driver hub for debugging.
-        //telemetry.addData("X", robot.odometry.getX());
-        //telemetry.addData("Y", robot.odometry.getY());
+        telemetry.addData("X", robot.odometry.getX());
+        telemetry.addData("Y", robot.odometry.getY());
         telemetry.addData("IMU", robot.imu.getAngle());
 
         // The speed of strafing (between 0 and 1).

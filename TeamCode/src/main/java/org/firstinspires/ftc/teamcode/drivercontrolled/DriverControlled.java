@@ -34,7 +34,6 @@ public class DriverControlled extends OpMode {
     /** Repeats program until program is stopped */
     public void loop() {
         controlDrivetrain();
-        robot.odometry.update();
         telemetry.addData("X", robot.odometry.getX());
         telemetry.addData("Y", robot.odometry.getY());
         //controlShooter();
@@ -141,7 +140,7 @@ public class DriverControlled extends OpMode {
     }
 
 
-    //:todo makeshure it works with the shooter after the bois reassembled the robot
+    //TODO: makeshure it works with the shooter after the bois reassembled the robot
 
 
     //controles shooter
