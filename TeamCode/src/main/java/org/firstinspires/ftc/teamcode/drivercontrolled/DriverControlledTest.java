@@ -195,6 +195,7 @@ public class DriverControlledTest extends OpMode {
             x = robot.odometry.getX() - RED_GOAL_X;
             y = robot.odometry.getY() - RED_GOAL_Y;
             hoek = Math.atan(y/x) + TOLERANCE;
+            robot.drivetrain.turnRobotAO(hoek);
 
         }
     }
